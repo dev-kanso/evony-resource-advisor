@@ -1,0 +1,19 @@
+{
+  "name": "evony-resource-advisor",
+  "version": "1.0.0",
+  "description": "Browser-based gathering and production planner for Evony: The King's Return.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://warden-cmyk.github.io/evony-resource-advisor/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/warden-cmyk/evony-resource-advisor.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node tests/run-tests.mjs"
+  }
+}
