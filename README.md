@@ -5,8 +5,8 @@ A browser-based gathering and production planner for **Evony: The King's Return*
 Model any number of gathering marches across all four field resources — Food, Lumber, Stone
 and Ore — set targets, and see when you'll actually hit them.
 
-**Live site:** https://warden-cmyk.github.io/evony-resource-advisor/
-**Part of:** [Evony Tools](https://warden-cmyk.github.io/evony-tools/)
+**Live site:** https://dev-kanso.github.io/evony-resource-advisor/
+**Part of:** [Evony Tools](https://dev-kanso.github.io/evony-tools/)
 
 Plain HTML, CSS and ES modules. No build step, no backend, no framework, no tracking, no
 data leaves your browser.
@@ -39,11 +39,11 @@ data leaves your browser.
 
 ## Usage
 
-Open the [live site](https://warden-cmyk.github.io/evony-resource-advisor/), or clone the
+Open the [live site](https://dev-kanso.github.io/evony-resource-advisor/), or clone the
 repository and serve the folder locally:
 
 ```bash
-git clone https://github.com/warden-cmyk/evony-resource-advisor.git
+git clone https://github.com/dev-kanso/evony-resource-advisor.git
 cd evony-resource-advisor
 npx serve .          # or: python3 -m http.server 8000
 ```
