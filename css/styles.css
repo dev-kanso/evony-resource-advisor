@@ -2,7 +2,6 @@
    Base look (colors, header, panels, buttons, forms, tables, badges,
    notices, footer, etc.) lives in the shared site-wide design system
    so this tool visually matches the rest of Evony Tools. */
-@import url("../assets/theme.css");
 
 /* Tool-specific tweaks only — everything else comes from the shared
    theme (.panel, .btn, .tabs, .hero, .badge, .kv-grid, .grid-table,
