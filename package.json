@@ -5,10 +5,10 @@
   "type": "module",
   "private": true,
   "license": "MIT",
-  "homepage": "https://warden-cmyk.github.io/evony-resource-advisor/",
+  "homepage": "https://dev-kanso.github.io/evony-resource-advisor/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/warden-cmyk/evony-resource-advisor.git"
+    "url": "https://github.com/dev-kanso/evony-resource-advisor.git"
   },
   "engines": {
     "node": ">=18"
