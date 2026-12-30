@@ -1,10 +1,9 @@
 /* =====================================================================
    EVONY TOOLS — Shared Design System (v2)
    =====================================================================
-   Canonical ecosystem stylesheet. Tokens define the shared ink/gold/ash
-   palette so every static tool in the family — Defense Planner, Prestige
-   Tracker, Boss Predictor, and the Evony Tools hub — shares one
-   palette, one type system, and one component language.
+   Canonical ecosystem stylesheet. Every static tool in the family —
+   Resource Advisor, Defense Planner, Prestige Tracker, Boss Predictor,
+   type system, and one component language defined here.
 
    Because each tool is deployed as an independent GitHub Pages
    repository, this file is vendored locally into every repo rather
@@ -21,7 +20,6 @@
    ===================================================================== */
 
 :root {
-  /* ---------- Palette (shared ink/gold/ash scale) ---------- */
   --ink-950: #0b0d12; /* page background */
   --ink-900: #12151c; /* card / base surface */
   --ink-800: #1a1e28; /* elevated surface (modals, hovered cards) */
@@ -61,9 +59,9 @@
   --low: var(--ash-500);
 
   /* ---------- Type ---------- */
-  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   /* ---------- Shape / elevation — one consistent scale everywhere ---------- */
   --radius-lg: 0.625rem; /* cards, panels, modals — matches rounded-card */
@@ -235,16 +233,14 @@ header p.subtitle,
   font-weight: 500;
   color: var(--ash-200);
   text-decoration: none;
-  transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 .site-nav a:hover {
   background: var(--ink-800);
   color: var(--gold-bright);
 }
 .site-nav a.active,
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current='page'] {
   background: var(--ink-800);
   color: var(--gold);
 }
@@ -321,7 +317,7 @@ details.section > summary::-webkit-details-marker {
   display: none;
 }
 details.section > summary::after {
-  content: "▾";
+  content: '▾';
   transition: transform var(--transition-fast);
   color: var(--ash-400);
 }
@@ -458,10 +454,7 @@ table.grid-table select {
   font-size: 14px;
   cursor: pointer;
   text-decoration: none;
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 .btn:hover {
   background: var(--gold-bright);
