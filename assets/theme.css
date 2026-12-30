@@ -1,99 +1,229 @@
 /* =====================================================================
-   Evony Tools — Shared Design System
+   EVONY TOOLS — Shared Design System (v2)
    =====================================================================
-   Every tool page in this site should load this stylesheet (directly,
-   or via an `@import` at the top of its own stylesheet) so headings,
-   cards, buttons, form fields, tables, and status colors match across
-   the whole site.
+   Canonical ecosystem stylesheet. Tokens define the shared ink/gold/ash
+   palette so every static tool in the family — Defense Planner, Prestige
+   Tracker, Boss Predictor, and the Evony Tools hub — shares one
+   palette, one type system, and one component language.
 
-   Load order:
-     1. this file (base + components)
-     2. the tool's own stylesheet, for anything tool-specific
+   Because each tool is deployed as an independent GitHub Pages
+   repository, this file is vendored locally into every repo rather
+   than loaded across origins. Keep copies in sync when the palette or
+   component language changes.
+
+   Load order in each tool:
+     1. Google Fonts (Cinzel, Inter, IBM Plex Mono)
+     2. this file (tokens + base + shared components)
+     3. the tool's own stylesheet, for anything tool-specific only
 
    Tool-specific stylesheets should NOT redefine body/header/button/etc.
-   base rules — only add things unique to that tool (e.g. a custom
-   chart, a specialized table layout).
+   base rules — only add things unique to that tool.
    ===================================================================== */
 
 :root {
-  /* Palette */
-  --gold: #d4af37;
-  --gold-soft: rgba(212, 175, 55, 0.35);
-  --gold-fade: rgba(212, 175, 55, 0.1);
-  --bg1: #0f172a;
-  --bg2: #1e293b;
-  --panel: rgba(255, 255, 255, 0.06);
-  --panel-border: rgba(212, 175, 55, 0.35);
-  --text: #ffffff;
-  --text-soft: #e2e8f0;
-  --text-dim: #94a3b8;
+  /* ---------- Palette (shared ink/gold/ash scale) ---------- */
+  --ink-950: #0b0d12; /* page background */
+  --ink-900: #12151c; /* card / base surface */
+  --ink-800: #1a1e28; /* elevated surface (modals, hovered cards) */
+  --ink-700: #262b38; /* borders, dividers */
+  --ink-600: #3a4152; /* stronger borders, disabled states */
 
-  /* Status / semantic colors */
-  --critical: #ef4444;
-  --high: #f59e0b;
-  --medium: #38bdf8;
-  --low: #64748b;
-  --good: #22c55e;
-  --info: #38bdf8;
-  --warning: #f59e0b;
-  --danger: #ef4444;
-  --success: #22c55e;
+  --gold: #c9a227; /* brand / chrome accent only — never status data */
+  --gold-bright: #e8c766; /* hover / focus state of gold elements only */
+  --gold-dim: #8a7220; /* selection background, subdued accent use */
+  --gold-soft: rgba(201, 162, 39, 0.35);
+  --gold-fade: rgba(201, 162, 39, 0.1);
 
-  /* Layout */
-  --radius-lg: 18px;
-  --radius-md: 14px;
-  --radius-sm: 8px;
+  --ash-50: #f4f5f7; /* primary text */
+  --ash-200: #c7cbd4; /* secondary text, nav labels */
+  --ash-400: #8a8f9c; /* tertiary text, captions, placeholders */
+  --ash-500: #6b7080; /* lowest-emphasis text */
+
+  /* Legacy aliases so hand-written markup using the old variable names
+     keeps working without a find/replace pass. */
+  --bg1: var(--ink-950);
+  --bg2: var(--ink-950);
+  --panel: var(--ink-900);
+  --panel-border: var(--ink-700);
+  --text: var(--ash-50);
+  --text-soft: var(--ash-200);
+  --text-dim: var(--ash-400);
+
+  /* ---------- Status / semantic colors — data, never brand chrome ---------- */
+  --success: #4c9a6a;
+  --good: var(--success);
+  --info: #4a8fd9;
+  --medium: var(--info);
+  --warning: #d9922c;
+  --high: var(--warning);
+  --danger: #c85c4f;
+  --critical: var(--danger);
+  --low: var(--ash-500);
+
+  /* ---------- Type ---------- */
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* ---------- Shape / elevation — one consistent scale everywhere ---------- */
+  --radius-lg: 0.625rem; /* cards, panels, modals — matches rounded-card */
+  --radius-md: 0.625rem;
+  --radius-sm: 0.375rem; /* inputs, buttons, pills */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(201, 162, 39, 0.06);
   --content-max: 1100px;
-  --font-body: "Segoe UI", Arial, sans-serif;
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(0.22, 0.8, 0.32, 1);
+  --transition-fast: 150ms var(--ease);
 }
 
 /* ---------- Reset / base ---------- */
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
 }
 
-body {
-  font-family: var(--font-body);
-  background: linear-gradient(135deg, var(--bg1), var(--bg2));
-  color: var(--text);
-  min-height: 100vh;
+html {
+  color-scheme: dark;
 }
 
-a { color: var(--gold); }
+body {
+  font-family: var(--font-body);
+  background: var(--ink-950);
+  color: var(--ash-50);
+  min-height: 100vh;
+  line-height: 1.5;
+}
 
-h1, h2, h3, h4 { color: var(--text); }
+a {
+  color: var(--gold);
+}
+a:hover {
+  color: var(--gold-bright);
+}
 
-/* ---------- Header / page banner ---------- */
-header {
+::selection {
+  background-color: var(--gold-dim);
+  color: var(--ink-950);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  color: var(--ash-50);
+  font-weight: 600;
+}
+
+h4 {
+  color: var(--ash-50);
+  font-family: var(--font-body);
+}
+
+/* Visible keyboard focus everywhere — never suppressed for aesthetics. */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Numeric / tabular data reads better in the mono face. Apply this
+   class to timestamps, calculated values, stats, and table numbers. */
+.num,
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Site header / banner ---------- */
+.site-header {
+  background: var(--ink-900);
+  border-bottom: 1px solid var(--ink-700);
+}
+
+header.legacy-header {
   text-align: center;
-  padding: 40px 20px;
-  background: rgba(0, 0, 0, 0.35);
+  padding: 32px 20px 24px;
+  background: var(--ink-900);
+  border-bottom: 1px solid var(--ink-700);
+}
+
+.eyebrow-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+}
+.eyebrow-brand:hover {
+  color: var(--gold-bright);
+}
+.eyebrow-brand .rune {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
 }
 
 /* Back-to-hub navigation, used on every tool page (not the hub itself) */
 header .back-home,
 .back-home {
   display: inline-block;
-  font-size: 14px;
-  color: var(--text-dim);
+  font-size: 13px;
+  color: var(--ash-400);
   text-decoration: none;
   margin-bottom: 14px;
 }
 header .back-home:hover,
-.back-home:hover { color: var(--gold); }
+.back-home:hover {
+  color: var(--gold);
+}
 
-/* Ecosystem navigation row (same treatment as the other Evony Tools apps) */
+h1 {
+  font-size: 34px;
+  color: var(--gold);
+  margin: 8px 0 6px;
+}
+
+header p.subtitle,
+.subtitle {
+  font-size: 16px;
+  color: var(--ash-200);
+  margin: 0;
+  font-family: var(--font-body);
+}
+
+/* Ecosystem navigation row, shared across all tool headers */
 .site-nav {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 4px;
   padding: 10px 16px;
-  background: rgba(0, 0, 0, 0.35);
-  border-bottom: 1px solid var(--panel-border);
+  background: var(--ink-950);
+  border-bottom: 1px solid var(--ink-700);
 }
 .site-nav a {
   display: inline-flex;
@@ -103,23 +233,20 @@ header .back-home:hover,
   border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 500;
-  color: var(--text-soft);
+  color: var(--ash-200);
   text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
-.site-nav a:hover { background: rgba(255, 255, 255, 0.08); color: var(--gold); }
+.site-nav a:hover {
+  background: var(--ink-800);
+  color: var(--gold-bright);
+}
 .site-nav a.active,
-.site-nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.08); color: var(--gold); }
-
-h1 {
-  font-size: 40px;
+.site-nav a[aria-current="page"] {
+  background: var(--ink-800);
   color: var(--gold);
-  margin: 0 0 8px;
-}
-
-header p.subtitle {
-  font-size: 18px;
-  color: var(--text-soft);
-  margin: 0;
 }
 
 /* ---------- Page container ---------- */
@@ -140,16 +267,19 @@ main h2 {
   gap: 20px;
 }
 @media (max-width: 760px) {
-  .grid-2 { grid-template-columns: 1fr; }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- Panels / cards ---------- */
 .panel,
 .card {
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
+  background: var(--ink-900);
+  border: 1px solid var(--ink-700);
   border-radius: var(--radius-lg);
-  padding: 22px;
+  box-shadow: var(--shadow-card);
+  padding: 20px 22px;
   margin-bottom: 22px;
 }
 
@@ -162,15 +292,15 @@ main h2 {
 
 .panel h3,
 .card h3 {
-  color: var(--text);
+  color: var(--ash-50);
   font-size: 16px;
   margin: 0 0 10px;
 }
 
 /* ---------- Collapsible input group ---------- */
 details.section {
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
+  background: var(--ink-900);
+  border: 1px solid var(--ink-700);
   border-radius: var(--radius-md);
   margin-bottom: 14px;
   overflow: hidden;
@@ -185,45 +315,57 @@ details.section > summary {
   align-items: center;
   justify-content: space-between;
   user-select: none;
+  min-height: 44px;
 }
-details.section > summary::-webkit-details-marker { display: none; }
+details.section > summary::-webkit-details-marker {
+  display: none;
+}
 details.section > summary::after {
   content: "▾";
-  transition: transform 0.2s;
-  color: var(--text-dim);
+  transition: transform var(--transition-fast);
+  color: var(--ash-400);
 }
-details.section[open] > summary::after { transform: rotate(180deg); }
+details.section[open] > summary::after {
+  transform: rotate(180deg);
+}
 details.section .section-body {
   padding: 4px 20px 20px;
 }
 details.section .section-hint {
   font-weight: 400;
   font-size: 12px;
-  color: var(--text-dim);
+  color: var(--ash-400);
   margin-left: 10px;
 }
 
 /* ---------- Form fields ---------- */
 label {
   display: block;
-  font-size: 12px;
-  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ash-200);
   margin-bottom: 4px;
 }
-input, select, textarea {
+input,
+select,
+textarea {
   width: 100%;
-  padding: 9px 10px;
+  min-height: 44px;
+  padding: 9px 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(0, 0, 0, 0.35);
-  color: var(--text);
+  border: 1px solid var(--ink-600);
+  background: var(--ink-950);
+  color: var(--ash-50);
   font-size: 14px;
   margin-bottom: 12px;
   font-family: inherit;
 }
-input:focus, select:focus, textarea:focus {
+input:focus,
+select:focus,
+textarea:focus {
   outline: none;
   border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
 }
 .field-row {
   display: grid;
@@ -233,12 +375,14 @@ input:focus, select:focus, textarea:focus {
 
 /* Standalone search box (used on the hub, reusable anywhere) */
 input.search {
-  padding: 15px;
+  padding: 12px 16px;
+  min-height: 48px;
   width: 300px;
   max-width: 100%;
-  border-radius: 10px;
-  border: none;
-  font-size: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--ink-600);
+  background: var(--ink-900);
+  font-size: 15px;
   margin-bottom: 0;
 }
 
@@ -251,80 +395,129 @@ table.grid-table {
 table.grid-table th {
   text-align: left;
   color: var(--gold);
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--panel-border);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ink-700);
   white-space: nowrap;
+  font-family: var(--font-body);
 }
 table.grid-table td {
-  padding: 5px 8px;
+  padding: 7px 10px;
   vertical-align: middle;
+  font-family: var(--font-mono);
+  border-bottom: 1px solid var(--ink-700);
 }
-table.grid-table input, table.grid-table select {
+table.grid-table input,
+table.grid-table select {
   margin-bottom: 0;
   padding: 6px 8px;
   min-width: 70px;
+  min-height: 36px;
 }
-.table-scroll { overflow-x: auto; }
+.table-scroll {
+  overflow-x: auto;
+}
 
 /* On narrow screens, prefer stacked cards over horizontally-scrolling
    tables where a tool provides a `.card-list` alternative layout. */
-.card-list { display: flex; flex-direction: column; gap: 12px; }
-.card-list .card { margin-bottom: 0; }
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card-list .card {
+  margin-bottom: 0;
+}
 
 /* Tier / collapsible sub-block (e.g. grouped table rows) */
-.tier-block { margin-bottom: 6px; }
+.tier-block {
+  margin-bottom: 6px;
+}
 .tier-block summary {
   cursor: pointer;
-  color: var(--text);
+  color: var(--ash-50);
   font-weight: 600;
-  padding: 8px 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 4px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--ink-700);
 }
 
 /* ---------- Buttons ---------- */
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   background: var(--gold);
-  color: #0b0f1a;
-  padding: 12px 26px;
-  border-radius: 10px;
+  color: var(--ink-950);
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
   border: none;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
   text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
-.btn:hover { filter: brightness(1.08); }
+.btn:hover {
+  background: var(--gold-bright);
+}
 .btn.secondary {
   background: transparent;
   color: var(--gold);
-  border: 1px solid var(--gold-soft);
+  border: 1px solid var(--ink-600);
   font-weight: 600;
-  padding: 10px 18px;
-  font-size: 13px;
 }
-.btn.danger { border-color: rgba(239, 68, 68, 0.5); color: #f87171; }
-.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.btn.secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+.btn.danger {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+.btn.danger:hover {
+  background: var(--danger);
+  color: var(--ink-950);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
 
 /* ---------- Hero / headline result ---------- */
 .hero {
-  background: linear-gradient(160deg, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.04));
-  border: 1px solid var(--gold);
+  background: var(--ink-900);
+  border: 1px solid var(--ink-700);
+  border-left: 3px solid var(--gold);
   border-radius: var(--radius-lg);
-  padding: 28px;
+  box-shadow: var(--shadow-card);
+  padding: 24px;
   margin-bottom: 26px;
 }
 .hero .eyebrow {
   color: var(--gold);
   font-weight: 700;
   letter-spacing: 0.08em;
-  font-size: 13px;
+  text-transform: uppercase;
+  font-size: 12px;
   margin-bottom: 6px;
 }
 .hero h2 {
-  font-size: 26px;
+  font-size: 24px;
   margin: 0 0 14px;
-  color: var(--text);
+  color: var(--ash-50);
 }
 .hero .badge {
   display: inline-block;
@@ -335,10 +528,22 @@ table.grid-table input, table.grid-table select {
   margin-left: 10px;
   vertical-align: middle;
 }
-.badge.Critical { background: var(--critical); color: #fff; }
-.badge.High { background: var(--high); color: #0b0f1a; }
-.badge.Medium { background: var(--medium); color: #0b0f1a; }
-.badge.Low { background: var(--low); color: #fff; }
+.badge.Critical {
+  background: var(--critical);
+  color: #ffffff;
+}
+.badge.High {
+  background: var(--high);
+  color: var(--ink-950);
+}
+.badge.Medium {
+  background: var(--medium);
+  color: var(--ink-950);
+}
+.badge.Low {
+  background: var(--low);
+  color: #ffffff;
+}
 
 /* ---------- Key/value summary grid ---------- */
 .kv-grid {
@@ -348,26 +553,32 @@ table.grid-table input, table.grid-table select {
   margin: 18px 0;
 }
 .kv-grid .kv .label {
-  color: var(--text-dim);
+  color: var(--ash-400);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-.kv-grid .kv .value { font-size: 17px; font-weight: 600; margin-top: 2px; }
+.kv-grid .kv .value {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 2px;
+  color: var(--ash-50);
+}
 
 .why-box {
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--ink-950);
   border-left: 3px solid var(--gold);
   padding: 14px 16px;
   border-radius: var(--radius-sm);
   font-size: 14px;
   line-height: 1.5;
-  color: var(--text-soft);
+  color: var(--ash-200);
 }
 
 /* ---------- Progress bar ---------- */
 .progress-track {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--ink-800);
   border-radius: 999px;
   height: 14px;
   overflow: hidden;
@@ -375,9 +586,9 @@ table.grid-table input, table.grid-table select {
 }
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--gold), #f5d98a);
+  background: var(--gold);
   border-radius: 999px;
-  transition: width 0.4s ease;
+  transition: width 0.4s var(--ease);
 }
 
 /* ---------- Roadmap / step list ---------- */
@@ -385,95 +596,148 @@ table.grid-table input, table.grid-table select {
   display: flex;
   gap: 14px;
   padding: 12px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--ink-700);
 }
-.roadmap-item:last-child { border-bottom: none; }
+.roadmap-item:last-child {
+  border-bottom: none;
+}
 .roadmap-step {
   flex: 0 0 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--gold-soft);
+  background: var(--gold-fade);
   color: var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
+  font-family: var(--font-mono);
 }
-.roadmap-body .title { font-weight: 600; margin-bottom: 3px; }
-.roadmap-body .meta { font-size: 12px; color: var(--text-dim); }
+.roadmap-body .title {
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: var(--ash-50);
+}
+.roadmap-body .meta {
+  font-size: 12px;
+  color: var(--ash-400);
+  font-family: var(--font-mono);
+}
 
 /* ---------- Tabs ---------- */
-.tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
 .tab-btn {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--text-dim);
+  border: 1px solid var(--ink-600);
+  color: var(--ash-400);
+  min-height: 40px;
   padding: 8px 16px;
   border-radius: 999px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
+  font-family: var(--font-body);
 }
 .tab-btn.active {
   border-color: var(--gold);
   color: var(--gold);
-  background: rgba(212, 175, 55, 0.1);
+  background: var(--gold-fade);
 }
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
+.tab-panel {
+  display: none;
+}
+.tab-panel.active {
+  display: block;
+}
 
 .empty-state {
   text-align: center;
   padding: 40px 20px;
-  color: var(--text-dim);
+  color: var(--ash-400);
 }
 
 /* ---------- Notices / alert states ---------- */
 .notice {
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(74, 143, 217, 0.1);
+  border: 1px solid rgba(74, 143, 217, 0.4);
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   margin-bottom: 16px;
-  color: #bae6fd;
+  color: #bfe0ff;
 }
 .notice.info {
-  background: rgba(56, 189, 248, 0.1);
-  border-color: rgba(56, 189, 248, 0.4);
-  color: #bae6fd;
+  background: rgba(74, 143, 217, 0.1);
+  border-color: rgba(74, 143, 217, 0.4);
+  color: #bfe0ff;
 }
 .notice.success {
-  background: rgba(34, 197, 94, 0.1);
-  border-color: rgba(34, 197, 94, 0.4);
-  color: #bbf7d0;
+  background: rgba(76, 154, 106, 0.12);
+  border-color: rgba(76, 154, 106, 0.4);
+  color: #bdeccf;
 }
 .notice.warning {
-  background: rgba(245, 158, 11, 0.1);
-  border-color: rgba(245, 158, 11, 0.4);
-  color: #fde68a;
+  background: rgba(217, 146, 44, 0.12);
+  border-color: rgba(217, 146, 44, 0.4);
+  color: #f7dcae;
 }
 .notice.error {
-  background: rgba(239, 68, 68, 0.1);
-  border-color: rgba(239, 68, 68, 0.4);
-  color: #fecaca;
+  background: rgba(200, 92, 79, 0.12);
+  border-color: rgba(200, 92, 79, 0.4);
+  color: #f5c7c0;
 }
 
 /* ---------- Footer ---------- */
 footer {
   text-align: center;
-  padding: 30px;
-  color: var(--text-dim);
+  padding: 28px 20px;
+  color: var(--ash-400);
   font-size: 13px;
+  border-top: 1px solid var(--ink-700);
+}
+footer a {
+  color: var(--ash-200);
+}
+footer a:hover {
+  color: var(--gold);
+}
+footer .footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 10px;
 }
 
-.small-note { font-size: 12px; color: var(--text-dim); }
+.small-note {
+  font-size: 12px;
+  color: var(--ash-400);
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 600px) {
-  h1 { font-size: 30px; }
-  header { padding: 28px 14px; }
-  main { padding: 20px 14px 60px; }
-  .panel, .card { padding: 16px; }
-  input.search { width: 100%; }
+  h1 {
+    font-size: 26px;
+  }
+  header.legacy-header {
+    padding: 24px 14px 18px;
+  }
+  main {
+    padding: 20px 14px 60px;
+  }
+  .panel,
+  .card {
+    padding: 16px;
+  }
+  input.search {
+    width: 100%;
+  }
+  .site-nav {
+    gap: 2px;
+  }
 }
